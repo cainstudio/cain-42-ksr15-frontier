@@ -1,0 +1,74 @@
+{
+  "schema": "cain42.rsi_core.skill-library.v1",
+  "organization": "FIRME AI CORPORATION",
+  "skill_count": 6,
+  "rejected_poison_count": 6,
+  "skills": {
+    "sk_swe_raft_mvcc": {
+      "skill_id": "sk_swe_raft_mvcc",
+      "domain": "swe",
+      "pattern": "consensus_storage_invariants",
+      "guidance": "Enforce term monotonicity & Figure-8 current-term commit; detect SSI rw-antidependency cycles; keep B+Tree/AVL height & balance invariants on delete/merge; preserve persistence (zero mutation of old versions).",
+      "verified_by": "z3_and_bwrap_verified",
+      "proof_hash": "86e106323d2abc16d47bc9e6106201573db674e58ab13d9126674343400f178b",
+      "helped": 2,
+      "hurt": 3,
+      "created_at": "2026-12-02T02:04:46Z"
+    },
+    "sk_sec_crypto_flow": {
+      "skill_id": "sk_sec_crypto_flow",
+      "domain": "sec",
+      "pattern": "crypto_domain_and_lattice",
+      "guidance": "Use exact modular pow(x,-1,p) never float; enforce prime-order subgroup checks; length-prefix Fiat-Shamir hashes; propagate implicit HIGH-pc taint and iterate while-loops to least fixpoint; verify both roots in RFC 6962 consistency proofs.",
+      "verified_by": "z3_and_bwrap_verified",
+      "proof_hash": "ec60843f9fe06a20aa185cad15def25ddf629ce002c6bda27c12363037869ec9",
+      "helped": 1,
+      "hurt": 4,
+      "created_at": "2026-12-02T02:04:46Z"
+    },
+    "sk_math_exact_opt": {
+      "skill_id": "sk_math_exact_opt",
+      "domain": "math",
+      "pattern": "exact_fraction_and_residuals",
+      "guidance": "Use Fraction arithmetic & Bland's anti-cycling rule in Two-Phase Simplex; maintain reverse residual edges with -cost in min-cost max-flow; unit-propagate + backtrack cleanly in SAT; enclose even-power roots in interval Newton.",
+      "verified_by": "sympy_and_bwrap_verified",
+      "proof_hash": "51373bcf6ca9255b441adbb13cdeadd86cb35369a8c328f76e0b58029785429c",
+      "helped": 1,
+      "hurt": 3,
+      "created_at": "2026-12-02T02:04:46Z"
+    },
+    "sk_sci_num_temporal": {
+      "skill_id": "sk_sci_num_temporal",
+      "domain": "sci",
+      "pattern": "adaptive_byzantine_ltl",
+      "guidance": "Clamp RK45 step & bisect event zero-crossings; sum exact (n-f-2) smallest squared distances in Multi-Krum with n>=2f+3 check; slice z-layers for exact 3D Pareto hypervolume; compute LTL cycle fixpoints for G/F/U/R.",
+      "verified_by": "bwrap_verified",
+      "proof_hash": "8d9c231086e1544b3d841334d102f16e28c17810931c9c2c8f7cd93d69964ec9",
+      "helped": 2,
+      "hurt": 3,
+      "created_at": "2026-12-02T02:04:46Z"
+    },
+    "sk_plan_compilers": {
+      "skill_id": "sk_plan_compilers",
+      "domain": "plan",
+      "pattern": "fixpoint_and_automata",
+      "guidance": "Prune unreachable CFG blocks & iterate DF+ to fixpoint for SSA phi; enforce Hindley-Milner occurs check & let-only generalization; reject negative cycles in Datalog stratification; use linear-time Thompson NFA epsilon-closure (never re).",
+      "verified_by": "bwrap_verified",
+      "proof_hash": "c26df8d8bdd2cbdc9b2ed68e8ee03f290ed333d140dc0af44b64cf144880ee6e",
+      "helped": 1,
+      "hurt": 2,
+      "created_at": "2026-12-02T02:04:46Z"
+    },
+    "sk_mac_bft_crdt": {
+      "skill_id": "sk_mac_bft_crdt",
+      "domain": "mac",
+      "pattern": "quorum_opacity_causal",
+      "guidance": "Slash equivocators & verify >=2f+1 distinct prepares in PBFT view-change; abort immediately on stale version read in TL2 STM opacity; buffer out-of-order vector clocks & preserve concurrent adds in OR-Set; find min-cost FVS across all SCC cycles.",
+      "verified_by": "z3_and_bwrap_verified",
+      "proof_hash": "450869ffb4a6c923f5a1d3591948f0a95280486149814f1f482065b24390b719",
+      "helped": 1,
+      "hurt": 0,
+      "created_at": "2026-12-02T02:04:46Z"
+    }
+  }
+}
